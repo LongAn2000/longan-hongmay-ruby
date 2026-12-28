@@ -1,0 +1,20 @@
+/* Màn mở đầu: hai cánh rèm đỏ viền ren, đĩa ren ở giữa. */
+html.intro-open, html.intro-open body { overflow: hidden; height: 100%; }
+html.intro-open .floating-actions { visibility: hidden; }
+.doors { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; color: var(--wine); }
+.door { position: absolute; inset: 0 auto 0 0; width: 50.1%; background: var(--wine); color: var(--oyster); transition: transform 1.25s cubic-bezier(.65, 0, .2, 1) .25s; }
+.door:last-of-type { inset: 0 0 0 auto; transform: scaleX(-1); }
+.door::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(100% - 1px); width: 40px; background: var(--wine); -webkit-mask: url('/art/edge-v.svg') 0 50% / 40px auto repeat-y; mask: url('/art/edge-v.svg') 0 50% / 40px auto repeat-y; }
+.door::before { content: ''; position: absolute; inset: 0; background: var(--oyster); opacity: .13; -webkit-mask: url('/art/mesh.svg') 0 0 / 34px; mask: url('/art/mesh.svg') 0 0 / 34px; }
+.door .corner { width: clamp(120px, 22vmin, 230px); }
+.invite-plate { position: relative; z-index: 2; container-type: inline-size; width: min(96vw, 82svh, 640px); aspect-ratio: 1; background: url('/art/plate.svg') center / 100% 100% no-repeat; transition: transform .7s cubic-bezier(.5, 0, .8, .4), opacity .45s ease .15s; }
+.invite-plate > div { position: absolute; inset: 17%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.invite-plate .mono { font-size: max(14px, 2.6cqw); }
+.invite-plate h2 { margin: 1.6cqw 0 2.4cqw; font-size: 11.4cqw; line-height: .96; font-weight: 500; }
+.invite-plate h2 span { display: block; white-space: nowrap; }
+.invite-plate button { min-width: 150px; margin-top: 3cqw; background: var(--wine); color: var(--oyster); }
+.invite-plate button:hover { background: transparent; color: var(--wine); }
+.doors.is-leaving { pointer-events: none; }
+.is-leaving .invite-plate { transform: scale(.86); opacity: 0; }
+.is-leaving .door:first-of-type { transform: translateX(calc(-100% - 42px)); }
+.is-leaving .door:last-of-type { transform: translateX(calc(100% + 42px)) scaleX(-1); }

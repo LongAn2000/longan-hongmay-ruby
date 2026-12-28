@@ -1,0 +1,191 @@
+/* Mỗi phần là một trang trải kín màn hình. Hai màu nền luân phiên: vỏ hàu và đỏ rượu. */
+.oyster { background: var(--oyster); color: var(--wine); --bg: var(--oyster); }
+.wine { background: var(--wine); color: var(--oyster); --bg: var(--wine); }
+.spread { position: relative; }
+.half { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; padding: 76px var(--gutter); text-align: center; overflow: hidden; }
+.photo-fill { position: relative; overflow: hidden; background: var(--wine); }
+.mono { font: 400 15px/1.65 var(--mono); }
+h2.title { font-size: clamp(42px, 5.4vw, 84px); line-height: 1.04; font-weight: 500; text-wrap: balance; }
+.corner { position: absolute; width: clamp(104px, 13vw, 210px); }
+.corner-tl { top: 6px; left: 6px; }
+.corner-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+.corner-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+.corner-br { bottom: 6px; right: 6px; transform: scale(-1); }
+/* Viền ren buông xuống phần kế tiếp */
+.lace-hem::after { content: ''; position: absolute; z-index: 3; left: 0; right: 0; top: calc(100% - 1px); height: 40px; background: var(--bg); -webkit-mask: url('/art/edge.svg') 50% 0 / auto 40px repeat-x; mask: url('/art/edge.svg') 50% 0 / auto 40px repeat-x; pointer-events: none; }
+
+/* 1. Khung ren oval ở giữa, hai ảnh tràn hai cạnh */
+.hero { display: grid; }
+.hero-card { display: grid; place-items: center; padding: 16px 10px; }
+.frame { position: relative; container-type: inline-size; width: min(100%, 440px); aspect-ratio: 1000 / 1440; background: url('/art/frame-solid.svg') center / 100% 100% no-repeat; color: var(--oyster); }
+.frame-text { position: absolute; inset: 11% 14%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.frame-text .mono { font-size: max(14px, 2.7cqw); line-height: 1.55; letter-spacing: .02em; }
+.hero h1 { margin: 3.4cqw 0 3.6cqw; font-size: 15.4cqw; line-height: .93; font-weight: 500; }
+.hero h1 span { display: block; white-space: nowrap; }
+.hero h1 i { display: block; font-size: .5em; line-height: 1; }
+.hero .hero-when { font-weight: 500; font-size: max(15px, 3.3cqw); }
+.hero .art-table { width: 58cqw; margin: 4cqw 0 3cqw; }
+.hero-place { max-width: 46cqw; text-wrap: balance; }
+.hero-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 6px 6px; }
+.hero .photo-fill { aspect-ratio: 3 / 4; }
+
+/* 2. Lời mời */
+.invite .photo-fill { aspect-ratio: 5 / 4; }
+.invite .guest-name { display: block; margin: 6px 0 12px; font-size: clamp(44px, 5.6vw, 88px); line-height: 1.05; font-weight: 500; overflow-wrap: anywhere; }
+.invite .guest-name.is-long { font-size: clamp(32px, 3.6vw, 54px); }
+.invite-lead { max-width: 24em; font-size: clamp(20px, 1.6vw, 25px); line-height: 1.45; text-wrap: balance; }
+.families { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 520px); margin-top: 40px; }
+.families > div { padding: 2px 12px; }
+.families > div + div { border-left: 1.5px solid; }
+.families h3 { font: 500 15px/1.6 var(--mono); margin-bottom: 6px; }
+.families p { font-size: clamp(18px, 1.5vw, 23px); line-height: 1.4; }
+
+/* 3. Hai buổi tiệc trên hai chiếc đĩa */
+.parties { padding: 92px 0 84px; text-align: center; }
+.tables { display: grid; gap: 44px; margin-top: 34px; }
+.setting { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 1.5vw, 26px); }
+.setting .art { display: none; }
+.plate { container-type: inline-size; position: relative; flex: none; width: min(96vw, 460px); aspect-ratio: 1; background: url('/art/plate.svg') center / 100% 100% no-repeat; color: var(--wine); }
+.plate-text { position: absolute; inset: 16%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.plate h3 { font-size: max(19px, 5.8cqw); line-height: 1.1; }
+.plate-day { font-size: 18cqw; line-height: .98; font-weight: 500; }
+.plate .mono { max-width: 58cqw; font-size: max(14px, 2.75cqw); line-height: 1.5; text-wrap: balance; }
+.plate .map-link { min-height: 44px; margin-top: 2.4cqw; padding: 6px 16px; font-size: max(14px, 2.7cqw); }
+.plate .map-link:hover { background: var(--wine); color: var(--oyster); }
+
+/* 4. Lịch ngày vui: bốn cột như một tờ thực đơn */
+.day { display: grid; padding: 84px 0 0; }
+.day-head { padding: 0 var(--gutter) 36px; text-align: center; }
+.course { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 18px; padding: 26px var(--gutter); border-top: 1.5px solid; }
+.course .art { width: 104px; }
+.course-time { font-size: clamp(42px, 4.4vw, 70px); line-height: 1; font-weight: 500; }
+.course h3 { margin: 6px 0 4px; font-size: clamp(23px, 1.9vw, 30px); line-height: 1.15; }
+.dress { padding: 34px var(--gutter) 56px; border-top: 1.5px solid; text-align: center; }
+.dress h3 { font-size: 28px; }
+.dress ul { display: flex; justify-content: center; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.dress li { width: 44px; height: 58px; border: 1.5px solid var(--wine); border-radius: 50%; }
+
+/* 5. Ảnh toàn cảnh */
+.panorama { height: 62svh; min-height: 380px; }
+
+/* 6. Chuyện hai đứa */
+.story { display: grid; gap: 40px; padding: 80px var(--gutter); text-align: center; }
+.story-text h2 { margin-bottom: 20px; }
+.story-text p { max-width: 25em; margin: 24px auto 0; font-size: clamp(20px, 1.65vw, 26px); line-height: 1.5; text-wrap: pretty; }
+.arch { display: grid; gap: 12px; }
+.arch .photo-fill { aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; outline: 1.5px solid var(--oyster); outline-offset: 7px; }
+.arch figcaption { padding-top: 6px; font-size: 32px; line-height: 1.1; }
+.arch figcaption span { display: block; }
+.arches { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.arches .arch:last-child { margin-top: 44px; }
+
+/* 7. Lịch và đếm ngày */
+.date-page .photo-fill { aspect-ratio: 4 / 5; }
+.countdown-lead, .countdown-message { font-size: clamp(20px, 1.6vw, 25px); line-height: 1.35; }
+.countdown { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; margin: 10px 0 8px; }
+.countdown > div { padding: 0 clamp(12px, 1.6vw, 26px); }
+.countdown > div + div { border-left: 1.5px solid; }
+.countdown strong { display: block; font-size: clamp(42px, 4.6vw, 72px); line-height: 1.05; font-weight: 500; }
+.calendar-paper { width: min(100%, 480px); margin-top: 34px; padding-top: 24px; border-top: 1.5px solid; }
+.calendar-paper h2 { font-size: 34px; line-height: 1.1; font-weight: 500; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 12px; font: 400 16px/1 var(--mono); }
+.calendar-grid b { padding: 8px 0; font-size: 14px; font-weight: 500; }
+.calendar-grid > span { position: relative; display: grid; place-items: center; height: 42px; }
+.calendar-grid em { position: relative; font-style: normal; }
+.calendar-grid .wedding-day { color: var(--oyster); font-weight: 500; }
+.calendar-grid .wedding-day::before { content: ''; position: absolute; width: 38px; height: 38px; border: 1.5px solid var(--oyster); outline: 1.5px solid var(--wine); border-radius: 50%; background: var(--wine); }
+
+/* 8. Album: ảnh đang xem ở giữa, ảnh trước và sau kín hai bên */
+.album { padding: 84px 0 34px; }
+.album h2 { padding: 0 var(--gutter) 34px; text-align: center; }
+.album-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.album-viewer { position: relative; aspect-ratio: 3 / 4; overflow: hidden; }
+.album-image-button { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; cursor: zoom-in; }
+.album-image-button:focus-visible { outline-offset: -8px; }
+.album-image-button img { width: 100%; height: 100%; object-fit: cover; }
+.slide-outgoing { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.album-peek { display: none; position: relative; overflow: hidden; }
+.album-peek img { width: 100%; height: 100%; object-fit: cover; opacity: .34; transition: opacity .3s; }
+.album-peek:hover img { opacity: .6; }
+.album-prev, .album-next, .lightbox-prev, .lightbox-next { position: absolute; z-index: 2; top: calc(50% - 22px); }
+.album-prev, .lightbox-prev { left: 10px; }
+.album-next, .lightbox-next { right: 10px; }
+.album-count { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); }
+.album-count, .lightbox-count { width: max-content; padding: 5px 14px; border: 1px solid var(--oyster); background: var(--wine); color: var(--oyster); font: 400 14px/1.4 var(--mono); }
+.album-thumbnails { position: relative; display: flex; gap: 8px; margin-top: 8px; padding: 4px 8px 8px; overflow-x: auto; scrollbar-width: none; }
+.album-thumbnails::-webkit-scrollbar { display: none; }
+.thumbnail { flex: 0 0 66px; aspect-ratio: 3 / 4; overflow: hidden; opacity: .5; transition: opacity .3s; }
+.thumbnail img { width: 100%; height: 100%; object-fit: cover; }
+.thumbnail:hover { opacity: .8; }
+.thumbnail.active { opacity: 1; outline: 1.5px solid var(--oyster); outline-offset: 2px; }
+
+/* 9. Tham dự và mừng cưới, chia đôi màn hình */
+.reply .half { gap: 18px; padding-block: 104px; }
+.reply-lead { max-width: 24em; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.45; text-wrap: balance; }
+.rsvp-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: min(100%, 460px); margin-top: 8px; }
+.rsvp-option { display: grid; place-items: center; aspect-ratio: 440 / 420; padding: 19%; background: url('/art/doily.svg') center / 100% 100% no-repeat; color: var(--oyster); font-size: clamp(17px, 1.5vw, 23px); font-weight: 600; line-height: 1.2; text-wrap: balance; transition: transform .25s; }
+.rsvp-option:hover { transform: rotate(-2deg) scale(1.02); }
+.rsvp-status:empty { display: none; }
+.gift-half .art-bouquet { width: 118px; }
+.gift-half .primary-button:hover { background: var(--oyster); color: var(--wine); }
+
+/* 10. Lời cảm ơn */
+.closing { display: grid; }
+.closing .photo-fill { aspect-ratio: 3 / 2; }
+.closing .frame { z-index: 1; width: min(94%, 430px); margin: -44px auto 26px; }
+.closing .art-monogram-am { width: 27cqw; }
+.closing h2 { margin: 3cqw 0; font-size: 13.4cqw; line-height: 1; font-weight: 500; }
+.closing .frame-text p:not(.mono) { max-width: 62cqw; font-size: max(18px, 4.5cqw); line-height: 1.35; text-wrap: balance; }
+.closing .frame-text .mono { margin-top: 3cqw; }
+
+/* Chừa chỗ cho cột nút nổi bên phải trên điện thoại */
+@media (max-width: 899px) {
+  .half { padding-inline: max(46px, var(--gutter)); }
+  .story-text { padding-inline: 26px; }
+  .album h2.title { font-size: clamp(34px, 9.4vw, 60px); padding-inline: 46px; }
+}
+@media (max-width: 359px) { .half { padding-inline: 40px; } .rsvp-option { padding: 15%; font-size: 16px; } .plate-day { font-size: 17cqw; } .hero .art-table { display: none; } .hero-place { max-width: 56cqw; margin-top: 3cqw; } .plate-text { inset: 14%; } .plate .map-link { margin-top: 0; border: 0; text-decoration: underline; } .corner { width: 84px; } }
+
+/* Máy tính bảng ngang và máy tính: từng trang cao bằng màn hình */
+@media (min-width: 900px) {
+  .half { padding-block: 64px; }
+  .hero { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); height: max(100svh, 640px); }
+  .hero-photos { display: contents; }
+  .hero .photo-fill { aspect-ratio: auto; }
+  .hero-photos > :first-child { order: -1; }
+  .hero-card { padding: 0 clamp(14px, 2vw, 40px); }
+  .hero .frame { width: min(46vw, calc((max(100svh, 640px) - 36px) * .6944)); }
+  .invite, .date-page, .reply { display: grid; grid-template-columns: 1fr 1fr; min-height: max(100svh, 640px); }
+  .invite .photo-fill, .date-page .photo-fill { aspect-ratio: auto; }
+  .date-page .photo-fill { order: 2; }
+  .parties { display: grid; align-content: center; min-height: max(100svh, 700px); padding: 78px 0 60px; }
+  .tables { grid-template-columns: 1fr 1fr; gap: 0; margin-top: 26px; }
+  .setting .art { display: block; flex: none; width: clamp(34px, 3.7vw, 62px); }
+  .plate { width: min(35vw, 72svh, 640px); min-width: 320px; }
+  .day { grid-template-columns: 1.15fr 1fr 1fr 1fr; min-height: max(76svh, 560px); padding: 0; }
+  .day-head { display: grid; align-content: center; grid-row: 1; padding: 60px clamp(20px, 3vw, 56px) 24px; text-align: left; }
+  .course { grid-row: 1 / span 2; grid-template-columns: 1fr; align-content: center; justify-items: center; gap: 20px; padding: 40px 16px; border-top: 0; border-left: 1.5px solid; text-align: center; }
+  .course .art { width: clamp(120px, 12vw, 200px); }
+  .dress { grid-column: 1; grid-row: 2; padding: 0 clamp(20px, 3vw, 56px) 60px; border: 0; text-align: left; }
+  .dress ul { justify-content: flex-start; }
+  .panorama { height: 100svh; min-height: 600px; }
+  .story { grid-template-columns: 1fr 1.25fr 1fr; align-items: center; gap: clamp(28px, 4vw, 80px); min-height: max(100svh, 700px); }
+  .arches { display: contents; }
+  .arches .arch:first-child { order: -1; }
+  .arches .arch:first-child { transform: translateY(-3vh); }
+  .arches .arch:last-child { margin-top: 0; transform: translateY(3vh); }
+  .arch .photo-fill { max-height: 70svh; width: 100%; }
+  .story-text { order: 0; }
+  .arches .arch:last-child { order: 1; }
+  .album-row { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); height: max(76svh, 520px); }
+  .album-viewer { height: 100%; }
+  .album-peek { display: block; }
+  .thumbnail { flex-basis: 78px; }
+  .closing { height: max(100svh, 640px); align-items: center; }
+  .closing .photo-fill { position: absolute; inset: 0; aspect-ratio: auto; }
+  .closing .frame { width: min(40vw, calc((max(100svh, 640px) - 56px) * .6944)); margin: 0 0 0 clamp(16px, 3vw, 70px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
